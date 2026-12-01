@@ -212,15 +212,15 @@ Highのみ、Normalのみ、両キューが継続して非空の場合の開始�
 
 ### 前提条件
 
-Missingとその他のResourceが存在。
+MissingおよびAvailableのResourceが存在する。
 
 ### 検証内容
 
-再Open、利用要求、変更通知、再検証結果を観測。
+MissingおよびAvailableのResourceについて再Open、利用要求、変更通知、再検証待機・実行・成功・必須検証失敗を個別に評価する。
 
 ### 期待結果
 
-MissingはNormalで自動検証、その他は利用・変更契機。成功までMissing、旧診断を新結果と混同しない。
+MissingはNormalで自動検証、その他は利用・変更契機とする。Missing状態のResourceは現在の対象の検証成功までMissingを維持する。Availableは再検証待機・実行中に維持し、実体消失確認または現在の必須検証失敗・未成立確定時にMissingとなる。旧診断を新結果と混同しない。
 
 ## SAVE-RECOVERY-UT-SPEC-01-014 診断の構造と寿命
 <!-- hldocs:sec_id=sec_af3dda9a59d04a6f6aaf4899 -->

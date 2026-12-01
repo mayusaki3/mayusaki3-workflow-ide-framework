@@ -151,7 +151,8 @@ Resourceを必要とする新規操作は、現在のValidation Targetに対す�
 
 - 再Open時にMissingとして保持されているResourceはNormal優先度の検証対象とする。
 - その他のResourceは利用要求または変更通知を契機として検証対象とする。
-- 検証成功までMissingを維持する。
+- Missing状態のResourceは、現在のValidation Targetに対する検証が成功するまでMissingを維持する。
+- Available状態のResourceの再検証中におけるResource Statusは、3.1の規定に従う。
 - 再検証が開始された場合、以前のInvalid診断を新たな検証結果と混同してはならない。
 
 ## 9. 診断情報の契約

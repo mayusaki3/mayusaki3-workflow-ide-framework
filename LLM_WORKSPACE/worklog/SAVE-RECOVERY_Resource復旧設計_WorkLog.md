@@ -180,6 +180,13 @@
 - 既存Application / Projectのdoc_id形式不適合およびREG-001のLLM-MANAGED欠落は別途整理対象。既存識別子は変更していない。
 - 次工程はResource・Panel・Public I/Fとの整合性およびテスト仕様の網羅性確認。リポジトリ全体の参照・識別子検証は未完了。テストコード・実装には未着手。
 
+## Resource既存仕様との整合性検証（2026-12-04）
+
+- Resource SAVE-RECOVERY、REG-001、旧Project / Resource / Layout / Notification仕様、REG-002を取得して比較。所有権、ID・参照保持、Scope別パス、保存世代、セッション分離、Watcher異常分離は整合。
+- 旧仕様§11の再出現時Restoredと必須検証成功条件の記述差、§16 ResourceState::RootUnavailableと独立したRoot状態の関係を整理対象とする。
+- Locale変更時のValidation Target更新、検証状態と保存用Dirtyの関係、旧仕様§3の共通保存契約重複も確認対象。状態定義の整理方針は利用者確認待ち。
+- 仕様本文・コードは変更していない。全体参照検証およびテスト網羅性検証は未完了。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

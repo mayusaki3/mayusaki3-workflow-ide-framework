@@ -173,6 +173,13 @@
 - docs/ja-JP/04_テスト仕様/05_Resource_SAVE-RECOVERY_テスト仕様.md：eddd7cc6e7e47f63606fc9d62add1c27ba77fbf9、再取得照合PASS
 - 番号・識別子維持、新規設計判断なし。次工程は階層リンク実在確認と既存仕様整合、残存HLDocS監査。コード未着手。
 
+## 既存仕様との整合性整理（2026-12-03）
+
+- 利用者承認A案に基づき、Application / Project仕様 §2.13・§2.14 の共通保存契約を明確化（b9e958e）。
+- 合意された保存対象の全処理成功と保存確定、保存済み範囲のDirty解除、Root切替条件、個別SAVE-RECOVERY仕様への参照を反映。更新後の再取得一致を確認。
+- 既存Application / Projectのdoc_id形式不適合およびREG-001のLLM-MANAGED欠落は別途整理対象。既存識別子は変更していない。
+- 次工程はResource・Panel・Public I/Fとの整合性およびテスト仕様の網羅性確認。リポジトリ全体の参照・識別子検証は未完了。テストコード・実装には未着手。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

@@ -176,7 +176,7 @@ SaveではKairi管理状態とApplication管理状態を同一Projectとして�
 2. Applicationから実際に保存したdata versionを受領する。
 3. Kairi管理状態を保存する。
 4. `project.toml`を最後に保存する。
-5. 全処理成功後にdirty stateをclearする。
+5. 合意された保存対象の全処理が成功し、保存が確定した後に、対応する保存済み範囲のdirty stateをclearする。
 
 Project全体を一括rollbackするtransactionは要求しない。途中失敗時はdirty stateを維持する。
 
@@ -184,11 +184,13 @@ Project全体を一括rollbackするtransactionは要求しない。途中失敗
 
 ## 2.14 Save As
 
-Save Asでは新しいProject RootへProjectを保存し、全処理成功後にのみCurrent Project Rootを切り替える。
+Save Asでは新しいProject RootへProjectを保存する。保存対象の確定と保存処理の成功を区別し、合意された保存対象の全処理が成功して保存が確定した後にのみCurrent Project Rootを切り替える。
 
 Application dataはKairiがblind copyせず、`ApplicationProjectAdapter`のSave As境界を使用する。
 
-Project ResourceはKairiが新しいProject Rootへ複製する。
+保存対象のProject ResourceはKairiが新しいProject Rootへ複製する。
+
+Project Root消失時の復旧、欠落対象の明示と同意、保存結果およびDirtyの扱いは[Application / Project SAVE-RECOVERY仕様](02_Application_Project_SAVE-RECOVERY_仕様.md)に従う。
 
 保存先Project Rootの選択にはKairi標準Project dialogを使用する。
 

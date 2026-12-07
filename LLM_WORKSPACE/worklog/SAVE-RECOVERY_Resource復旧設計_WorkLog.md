@@ -199,6 +199,13 @@
 - Root回復時に正常なWatcherは維持し、異常なWatcherは明示的な再監視操作で再設定する。RootのAvailableへの遷移だけでWatcherをActiveとしない。
 - 次の確認事項はResourceState::RootUnavailableの除外と、Root異常時の個別Resource状態・利用判定の境界。仕様本文・コード未変更。
 
+## 復旧設計の簡略化方針（2026-12-08）
+
+- 利用者承認A案：Root異常からの復旧は既存Open／Close契約を再利用するプロジェクト開き直しを基本とし、専用Reload・メモリ引継ぎ機構を設けない。
+- Root異常検出・通知、メモリ状態保持、Save As救出、通常の個別Resource検証は維持する。Root回復専用処理、Watcher個別再設定、検証結果引継ぎ、回復時の状態同期は削減対象とする。以前の明示的再監視方針は今回の方針に基づき見直す。
+- 開き直しは既存Dirty確認を利用し、新セッションでRegistry・Watcher・検証状態を再構築する。開き直し失敗時は元のメモリ状態を失わない。
+- 次工程は最新の既存Open契約・SAVE-RECOVERY仕様・テスト仕様を照合し、維持・削除・変更対象を洗い出す。個別仕様の削除は未実施。コード未変更。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

@@ -206,6 +206,13 @@
 - 開き直しは既存Dirty確認を利用し、新セッションでRegistry・Watcher・検証状態を再構築する。開き直し失敗時は元のメモリ状態を失わない。
 - 次工程は最新の既存Open契約・SAVE-RECOVERY仕様・テスト仕様を照合し、維持・削除・変更対象を洗い出す。個別仕様の削除は未実施。コード未変更。
 
+## 開き直し方式の削減対象確認（2026-12-08）
+
+- 最新のApplication / Project基本仕様、Application / Project・Resource SAVE-RECOVERY仕様、Application単体・結合テスト仕様を照合。既存Open確定境界、Dirty確認、新Session IDを再利用可能。
+- Application個別仕様§3、Resource個別仕様§11、UT-SPEC-02-001、IT-SPEC-001の明示的監視再設定規定を削減・置換候補とする。IT-SPEC-005の既存セッション切替検証は維持する。
+- 開き直しは旧Projectを先に破棄せず、既存Openの確定境界を利用する案を確認対象とする。失敗・取消時の状態保持と既存Dirty確認を維持する。実装上の対応可否は未検証。
+- Watcher専用仕様の所在、他文書の参照、全テストへの影響は未確認。仕様本文・テスト仕様・コード未変更。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

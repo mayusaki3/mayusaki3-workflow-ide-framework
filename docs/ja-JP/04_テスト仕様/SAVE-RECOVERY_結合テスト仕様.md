@@ -25,11 +25,11 @@ transport: [true_out]
 
 ### 検証内容
 
-通常のResource変更と一時ディレクトリのルート消失を個別に発生させる。再出現のみの場合と明示的な監視再設定後の変更通知を比較する。
+通常のResource変更とRootの消失・アクセス不能を個別に発生させる。Root回復後、既存Openによる同一Rootの開き直しの成功・失敗・取消を評価する。
 
 ### 期待結果
 
-RootMissingを通常変更と区別し、Projectと編集状態を保持する。再出現のみでは監視再開せず、明示操作で再設定でき、再設定後の変更を通知できる。
+Root異常を通常変更と区別し、Projectと編集状態を保持する。既存Dirty確認を適用し、Open成立まで旧Projectを保持する。失敗・取消時は旧Projectを維持する。成功時は新規セッションのRegistry・Watcher・検証状態を構築し、新セッションで変更通知を受けられる。旧検証結果は引き継がない。
 
 ## SAVE-RECOVERY-IT-SPEC-002 Save Asによる復旧
 <!-- hldocs:sec_id=sec_07660ba1b8e8cd75dd124485 -->

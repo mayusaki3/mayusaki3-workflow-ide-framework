@@ -193,6 +193,12 @@
 - Missingは不存在確認、Inaccessibleは存在確認不能またはディレクトリとして読み取り不能。原因は診断情報として区別する。
 - 次の検討事項はRoot異常の検出・復旧時の状態遷移と監視再設定。仕様本文への反映は関連契約確定後。コード未変更。
 
+## Root回復時のWatcher復旧方針（2026-12-08）
+
+- 利用者承認A案：MissingとInaccessibleで共通の復旧契約を適用する。Root状態とWatcher状態を独立管理し、既存確認契機における確認結果でRoot状態を更新する。周期的ポーリングなし。
+- Root回復時に正常なWatcherは維持し、異常なWatcherは明示的な再監視操作で再設定する。RootのAvailableへの遷移だけでWatcherをActiveとしない。
+- 次の確認事項はResourceState::RootUnavailableの除外と、Root異常時の個別Resource状態・利用判定の境界。仕様本文・コード未変更。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

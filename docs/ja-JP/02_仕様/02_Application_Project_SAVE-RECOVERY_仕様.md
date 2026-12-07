@@ -14,7 +14,7 @@ transport: [true_out]
 
 ## 1. Purpose（存在理由）
 
-Project Rootの消失後もCurrent Projectのメモリ状態を維持し、Save Asによって救出可能なデータを新しいProject Rootへ保存できる契約を定義する。
+Project Rootの消失またはアクセス不能時もCurrent Projectのメモリ状態を維持し、Save Asによって救出可能なデータを新しいProject Rootへ保存できる契約を定義する。
 
 ## 2. Non-goals（対象外）
 
@@ -23,11 +23,12 @@ Resource単位の検証、非同期検証の制御、診断状態の表示、監
 ## 3. 基本契約
 <!-- hldocs:sec_id=sec_e157eb7f35e664379a4b9553 -->
 
-- Project Rootの消失はProject Closeを意味しない。
+- Project Rootの消失またはアクセス不能はProject Closeを意味しない。
 - Project metadata、Framework管理状態、Resource Registry、Application管理状態および未保存変更を保持する。
-- RootMissingは監視異常として扱い、通常のResource変更通知と区別する。
-- ルートの再出現のみを理由として監視を自動再開してはならない。監視の再設定には明示的な操作を必要とする。
-- RootMissingのみを理由としてSave Asを禁止してはならない。
+- Root異常は通常のResource変更通知と区別し、利用者に通知する。
+- Root異常からの復旧は、現在のProject Rootを指定した既存Open処理による開き直しを基本とする。既存Dirty確認を適用し、Open成立まで旧Projectを破棄しない。失敗・取消時は旧Projectを維持する。
+- 開き直し成立後は新規セッションとしてRegistry、Watcherおよび検証状態を構築する。Root回復専用処理、Watcher個別再設定および旧検証結果引継ぎは設けない。
+- Root異常のみを理由としてSave Asを禁止してはならない。
 
 ## 4. 復旧対象と責務
 <!-- hldocs:sec_id=sec_f8ef31fd51c296a4f223131b -->

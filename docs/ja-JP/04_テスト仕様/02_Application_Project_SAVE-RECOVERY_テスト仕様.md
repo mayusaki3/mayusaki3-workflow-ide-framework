@@ -14,7 +14,7 @@ transport: [true_out]
 
 単体テストのカバレッジ100%を合格条件とする。各検証単位の列挙条件は個別に検証する。領域間の実連携は結合テストで検証する。
 
-## SAVE-RECOVERY-UT-SPEC-02-001 ルート消失時の状態保持
+## SAVE-RECOVERY-UT-SPEC-02-001 ルート異常時の状態保持
 <!-- hldocs:sec_id=sec_e157eb7f35e664379a4b9553 -->
 <!-- hldocs:ref=doc-20261124-020300Z-SR02#sec_e157eb7f35e664379a4b9553 -->
 
@@ -24,11 +24,11 @@ transport: [true_out]
 
 ### 検証内容
 
-RootMissingを通知し、ルート再出現、明示的な監視再設定、Save As要求を個別に評価する。
+Rootの消失・アクセス不能を個別に通知し、既存Openによる開き直しの成功・失敗・取消およびSave As要求を評価する。
 
 ### 期待結果
 
-Closeせずmetadata、Framework状態、Registry、Application状態、未保存変更を保持する。通常Resource通知と区別し、再出現のみでは監視を再開せず、明示操作で再設定できる。RootMissingのみでSave Asを拒否しない。
+Closeせずmetadata、Framework状態、Registry、Application状態、未保存変更を保持する。通常Resource通知と区別する。既存Dirty確認を適用し、Open成立まで旧Projectを保持する。失敗・取消時は旧Projectを維持し、成功時は新規セッションとする。Root異常のみでSave Asを拒否しない。
 
 ## SAVE-RECOVERY-UT-SPEC-02-002 復旧対象の判定
 <!-- hldocs:sec_id=sec_f8ef31fd51c296a4f223131b -->

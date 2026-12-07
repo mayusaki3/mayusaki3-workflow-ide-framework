@@ -187,7 +187,7 @@ Project Panelに公開する状態は現在のResourceとセッションに対�
 - [REG-001 Framework管理Resource Registry 再設計仕様](REG-001_Framework管理ResourceRegistry_再設計.md)：Registry所有権、Resource ID、参照、Missing、保存整合性。
 - 第2章Application / Project：Save As復旧、部分保存同意、保存世代の一貫性。
 - 第4章Panel：診断アイコン、親ノードへの状態伝播、表示更新とDirty Flag。
-- 第5章Resourceの監視仕様：ProjectDirectoryWatcherのRootMissing、監視再設定、OS通知の扱い。
+- 第5章Resourceの監視仕様：ProjectDirectoryWatcherのRoot異常検出とOS通知の扱い。Root異常からの復旧は[Application / Project SAVE-RECOVERY仕様](02_Application_Project_SAVE-RECOVERY_仕様.md)に従う。
 
 ---
 

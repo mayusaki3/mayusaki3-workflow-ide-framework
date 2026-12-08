@@ -219,6 +219,13 @@
 - Application仕様§1・§3（565e837）、Resource仕様§11（9f1d4af）、UT-SPEC-02-001（6efa6f1）、IT-SPEC-001（f182c6e）を更新。Root消失・アクセス不能を対象とし、専用復旧・個別再監視・旧結果引継ぎを除外。4文書再取得一致およびsec_id/ref不変を確認。
 - 次工程は既存Open実装の同一Root対応、旧仕様・Watcher関連規定の残存確認、不要な状態・処理の削減確認。全体Traceability・テスト網羅性は未検証。コード未変更。
 
+## 既存Open実装の再利用調査（2026-12-09）
+
+- developのproject_controller.rs、lib.rs、project_open.rs、project_adapter_erased.rs、project_directory_watcher.rs、resource_state.rs、旧Resource仕様を確認。accept_openはFramework状態の構築成功後にsession等を置換する。同一Root拒否は確認範囲にない。
+- lib.rsのOpenedイベントは既にWatcher破棄・Panel初期化を行うため、専用再監視不要。open_project_atとcontroller.openにDirty確認がない。通常Openにも共通する修正候補。Application inspectorは可変参照を取るため、失敗・取消時のApplication状態保持は未確認。
+- resource_state.rsのRootUnavailableはRoot状態から都度導出され、全Resourceの状態書換えを必要としない。以前の削減理由を訂正し、既存状態の維持を含め再評価する。
+- 次の確認は通常Openと開き直しの共通Dirty確認契約。実行テスト、全参照確認、Application実装確認は未実施。仕様本文・コード未変更。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

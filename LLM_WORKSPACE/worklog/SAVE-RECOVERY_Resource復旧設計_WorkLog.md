@@ -226,6 +226,12 @@
 - resource_state.rsのRootUnavailableはRoot状態から都度導出され、全Resourceの状態書換えを必要としない。以前の削減理由を訂正し、既存状態の維持を含め再評価する。
 - 次の確認は通常Openと開き直しの共通Dirty確認契約。実行テスト、全参照確認、Application実装確認は未実施。仕様本文・コード未変更。
 
+## Dirty確認共通化方針（2026-12-10）
+
+- 利用者承認A案：通常Open、同一Projectの開き直し、Closeに共通Dirty確認を適用し、既存確認UIを再利用する。復旧専用確認処理は設けない。
+- Dirty確認成立と旧Project破棄を分離し、Open失敗・取消時は旧Projectを維持する。
+- 次工程は既存Dirty確認UI・Application inspector契約を確認し、共通Open/Close契約と対応テスト仕様への最小変更を整理する。RootUnavailableは既存導出状態として維持可能か確認する。仕様本文・コード未変更。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。

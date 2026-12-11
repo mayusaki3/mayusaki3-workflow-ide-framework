@@ -232,6 +232,13 @@
 - Dirty確認成立と旧Project破棄を分離し、Open失敗・取消時は旧Projectを維持する。
 - 次工程は既存Dirty確認UI・Application inspector契約を確認し、共通Open/Close契約と対応テスト仕様への最小変更を整理する。RootUnavailableは既存導出状態として維持可能か確認する。仕様本文・コード未変更。
 
+## 共通Dirty確認とAdapter契約の調査（2026-12-11）
+
+- 最新のApplication基本仕様§2.9～2.15、src/lib.rs、src/project_adapter.rs、src/resource_state.rsを確認。既存Dirty確認UIは破棄してClose／取消の二択で、実行先がCloseに固定される。共通UI再利用候補。
+- 既存Inspector APIにCurrent Projectの編集中状態を変更しない明示契約が不足。検査と確定の分離による状態保持を提案する。Application側の実際の読み込み・切替契約は未検証。
+- RootUnavailableは都度導出値であり、永続状態ではない。既存方式維持を推奨するが利用者未承認。現行Availableはファイル存在・種別確認であり検証成功を保証しない。
+- 次の判断はInspectorの非破壊契約。仕様本文・テスト仕様・コード未変更。
+
 ## 未確認事項
 
 - 現行developのResource Registry実体、状態型、Panel構造と設計内容の対応。
